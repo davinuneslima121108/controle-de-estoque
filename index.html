@@ -1,47 +1,175 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Controle de Estoque</title>
+  <meta name="description" content="Controle de estoque interativo, com várias telas, em HTML, CSS e JavaScript.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="barra-topo">
+    <a class="logo" href="#inicio" data-tela-link="inicio">📦 Estoque<span>Pro</span></a>
+    <nav class="menu" aria-label="Telas do sistema">
+      <button type="button" class="menu-item ativo" data-tela="inicio">Início</button>
+      <button type="button" class="menu-item" data-tela="produtos">Produtos</button>
+      <button type="button" class="menu-item" data-tela="novo">Novo produto</button>
+      <button type="button" class="menu-item" data-tela="movimentacoes">Movimentações</button>
+      <button type="button" class="menu-item" data-tela="sobre">Sobre</button>
+    </nav>
+    <button id="tema" class="botao-tema" type="button" aria-label="Alternar tema claro e escuro">🌙</button>
+  </header>
+
   <main class="container">
-    <header>
-      <h1>Controle de Estoque</h1>
-      <p>Adicione produtos, dê entrada e saída e veja o aviso de estoque baixo.</p>
-    </header>
+    <!-- TELA: INÍCIO -->
+    <section class="tela ativa" id="tela-inicio">
+      <div class="hero">
+        <p class="selo">Projeto front-end · HTML · CSS · JavaScript</p>
+        <h1>Controle de Estoque</h1>
+        <p class="subtitulo">Um mini sistema com várias telas: painel, produtos, cadastro, movimentações e sobre. Inspirado na operação real de separação, conferência e estoque.</p>
+        <div class="hero-acoes">
+          <button type="button" class="botao-principal" data-tela-link="novo">＋ Cadastrar produto</button>
+          <button type="button" class="botao-secundario" data-tela-link="produtos">Ver produtos</button>
+        </div>
+      </div>
 
-    <section class="card">
-      <h2>Novo produto</h2>
-      <form id="form-produto">
-        <label>
-          Nome do produto
-          <input type="text" id="nome" placeholder="Ex.: Filtro de óleo" required>
-        </label>
-        <label>
-          Código
-          <input type="text" id="codigo" placeholder="Ex.: FO-001" required>
-        </label>
-        <label>
-          Quantidade inicial
-          <input type="number" id="quantidade" min="0" value="0" required>
-        </label>
-        <button type="submit">Adicionar produto</button>
-      </form>
+      <section class="stats" aria-label="Resumo do estoque">
+        <article class="stat">
+          <span class="stat-numero" id="stat-produtos">0</span>
+          <span class="stat-rotulo">Produtos</span>
+        </article>
+        <article class="stat">
+          <span class="stat-numero" id="stat-unidades">0</span>
+          <span class="stat-rotulo">Unidades</span>
+        </article>
+        <article class="stat alerta">
+          <span class="stat-numero" id="stat-baixo">0</span>
+          <span class="stat-rotulo">Estoque baixo</span>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>⚠ Precisam de atenção</h2>
+        <ul id="lista-atencao" class="lista"></ul>
+        <p id="atencao-vazia" class="vazio">Nenhum produto em estoque baixo. Tudo em dia ✅</p>
+      </section>
     </section>
 
-    <section class="card">
-      <h2>Produtos em estoque</h2>
-      <label class="busca">
-        Buscar
-        <input type="search" id="busca" placeholder="Nome ou código do produto">
-      </label>
-      <ul id="lista-produtos" class="lista"></ul>
-      <p id="lista-vazia" class="vazio">Nenhum produto cadastrado ainda.</p>
+    <!-- TELA: PRODUTOS -->
+    <section class="tela" id="tela-produtos">
+      <h2 class="titulo-tela">Produtos em estoque</h2>
+      <section class="card">
+        <div class="cabecalho-lista">
+          <label class="busca">
+            Buscar
+            <input type="search" id="busca" placeholder="Nome, código ou categoria">
+          </label>
+          <label class="ordenar">
+            Ordenar
+            <select id="ordenar">
+              <option value="nome">Nome</option>
+              <option value="menor">Menor quantidade</option>
+              <option value="maior">Maior quantidade</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar produtos">
+          <button type="button" class="chip ativo" data-filtro="todos">Todos</button>
+          <button type="button" class="chip" data-filtro="baixo">Estoque baixo</button>
+          <button type="button" class="chip" data-filtro="ok">Em dia</button>
+        </div>
+
+        <ul id="lista-produtos" class="lista"></ul>
+        <p id="lista-vazia" class="vazio">Nenhum produto cadastrado ainda.</p>
+      </section>
     </section>
+
+    <!-- TELA: NOVO PRODUTO -->
+    <section class="tela" id="tela-novo">
+      <h2 class="titulo-tela">Novo produto</h2>
+      <section class="card">
+        <form id="form-produto">
+          <label>
+            Nome do produto
+            <input type="text" id="nome" placeholder="Ex.: Filtro de óleo" required>
+          </label>
+          <label>
+            Código
+            <input type="text" id="codigo" placeholder="Ex.: FO-001" required>
+          </label>
+          <label>
+            Categoria
+            <select id="categoria">
+              <option>Peças</option>
+              <option>Elétrica</option>
+              <option>Hidráulica</option>
+              <option>Ferramentas</option>
+              <option>Outros</option>
+            </select>
+          </label>
+          <label>
+            Quantidade inicial
+            <input type="number" id="quantidade" min="0" value="0" required>
+          </label>
+          <button class="botao-principal" type="submit">＋ Adicionar produto</button>
+        </form>
+        <button id="exemplos" class="botao-link" type="button">Carregar produtos de exemplo</button>
+      </section>
+    </section>
+
+    <!-- TELA: MOVIMENTAÇÕES -->
+    <section class="tela" id="tela-movimentacoes">
+      <h2 class="titulo-tela">Movimentações</h2>
+      <section class="card">
+        <p class="texto">Histórico de entradas, saídas, cadastros e exclusões — igual ao registro de conferência de um estoque de verdade.</p>
+        <ul id="lista-movimentacoes" class="lista"></ul>
+        <p id="movimentacoes-vazia" class="vazio">Nenhuma movimentação ainda. Cadastre um produto ou dê entrada/saída para ver o histórico aqui.</p>
+        <button id="limpar-historico" class="botao-link" type="button">Limpar histórico</button>
+      </section>
+    </section>
+
+    <!-- TELA: SOBRE -->
+    <section class="tela" id="tela-sobre">
+      <h2 class="titulo-tela">Sobre o projeto</h2>
+      <section class="card">
+        <p class="texto">Este é um projeto de estudo feito por <strong>Davi Nunes Lima</strong>, desenvolvedor front-end em formação, inspirado na experiência anterior com separação, conferência e estoque em produção logística.</p>
+        <h3>O que ele mostra</h3>
+        <ul class="topicos">
+          <li>Navegação entre várias telas em uma única página (Início, Produtos, Novo produto, Movimentações e Sobre)</li>
+          <li>Painel com resumo ao vivo do estoque</li>
+          <li>Entrada e saída de quantidade sem ficar negativa</li>
+          <li>Busca, filtros e ordenação de produtos</li>
+          <li>Histórico de movimentações com data e hora</li>
+          <li>Tema claro e escuro</li>
+          <li>Dados salvos no navegador com <code>localStorage</code></li>
+          <li>Layout responsivo, funciona no celular</li>
+        </ul>
+        <h3>Tecnologias</h3>
+        <p class="texto">HTML5, CSS3 e JavaScript puro — sem frameworks. Ainda não usa banco de dados: esse é um próximo passo que estou estudando.</p>
+        <div class="hero-acoes">
+          <a class="botao-secundario" href="https://github.com/davinuneslima121108" target="_blank" rel="noopener">Meu GitHub</a>
+          <a class="botao-secundario" href="https://github.com/davinuneslima121108/controle-de-estoque" target="_blank" rel="noopener">Código do projeto</a>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p>Feito por Davi Nunes Lima · dados salvos no navegador (localStorage)</p>
+    </footer>
   </main>
+
+  <nav class="menu-inferior" aria-label="Telas do sistema no celular">
+    <button type="button" class="menu-item ativo" data-tela="inicio">🏠<span>Início</span></button>
+    <button type="button" class="menu-item" data-tela="produtos">📦<span>Produtos</span></button>
+    <button type="button" class="menu-item" data-tela="novo">＋<span>Novo</span></button>
+    <button type="button" class="menu-item" data-tela="movimentacoes">↕️<span>Movim.</span></button>
+    <button type="button" class="menu-item" data-tela="sobre">ℹ️<span>Sobre</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
