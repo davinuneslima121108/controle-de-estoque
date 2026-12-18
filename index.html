@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Controle de Estoque</h1>
+      <p>Adicione produtos, dê entrada e saída e veja o aviso de estoque baixo.</p>
+    </header>
+
+    <section class="card">
+      <h2>Novo produto</h2>
+      <form id="form-produto">
+        <label>
+          Nome do produto
+          <input type="text" id="nome" placeholder="Ex.: Filtro de óleo" required>
+        </label>
+        <label>
+          Código
+          <input type="text" id="codigo" placeholder="Ex.: FO-001" required>
+        </label>
+        <label>
+          Quantidade inicial
+          <input type="number" id="quantidade" min="0" value="0" required>
+        </label>
+        <button type="submit">Adicionar produto</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Produtos em estoque</h2>
+      <label class="busca">
+        Buscar
+        <input type="search" id="busca" placeholder="Nome ou código do produto">
+      </label>
+      <ul id="lista-produtos" class="lista"></ul>
+      <p id="lista-vazia" class="vazio">Nenhum produto cadastrado ainda.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
